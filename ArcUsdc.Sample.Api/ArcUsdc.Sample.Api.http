@@ -1,0 +1,5 @@
+
+@baseUrl = http://localhost:5035
+
+### Wallet: address, network, balance
+GET {{baseUrl}}/api/wallet
