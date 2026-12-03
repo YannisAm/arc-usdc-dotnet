@@ -214,7 +214,7 @@ plain `wallet.key` file **for demo purposes only**.
 - [ ] `CancellationToken` support on all async methods
 - [ ] `TransferRejectedException` for blocklisted addresses
 - [ ] Signer support for HSM / cloud KMS
-- [ ] - [ ] Fee estimate checks balance first (`InsufficientBalanceException`)
+- [ ] Fee estimate checks balance first (`InsufficientBalanceException`)
 
 ### Phase 3: ASP.NET Core integration
 - [ ] Separate `ArcUsdc.AspNetCore` package
