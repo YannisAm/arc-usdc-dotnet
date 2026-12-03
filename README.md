@@ -66,6 +66,38 @@ you're now calling Arc from your own code.
 
 On Windows, use Git Bash or WSL, or replace the contents of `Program.cs` manually.
 
+## ASP.NET Core API sample
+
+A minimal REST API showing how to use the library in a web application:
+dependency injection, configuration from `appsettings.json`, the private key
+in User Secrets, and library exceptions mapped to `ProblemDetails` responses.
+
+> ⚠️ **Demo only.** The API has no authentication: anyone who can reach it can
+> send funds from its wallet. Run it locally only.
+
+**Run it**
+
+```bash
+cd ArcUsdc.Sample.Api
+dotnet user-secrets set "ArcUsdc:PrivateKey" "<your test private key>"
+dotnet run
+```
+
+Then use `ArcUsdc.Sample.Api.http` (Rider / Visual Studio / VS Code REST Client) to call the endpoints.
+
+| Method | Endpoint | Description |
+|---|---|---|
+| `GET` | `/api/wallet` | Address, network and balance |
+| `GET` | `/api/wallet/max-sendable?to=...` | Maximum amount that can be sent |
+| `GET` | `/api/payouts/estimate?to=...&amount=...` | Maximum network fee for a payout |
+| `POST` | `/api/payouts` | Send USDC: `{ "to": "0x...", "amount": 1.5 }` |
+
+| Error | HTTP status |
+|---|---|
+| Invalid address or amount | `400 Bad Request` |
+| Insufficient balance, failed or rejected transfer | `422 Unprocessable Content` |
+| Arc network unavailable | `502 Bad Gateway` |
+
 ## Current features
 
 - Get the USDC balance of a wallet
@@ -172,16 +204,17 @@ plain `wallet.key` file **for demo purposes only**.
 - [x] Network configuration (testnet, experimental mainnet, custom RPC, strict checksum)
 - [x] Unit tests and CI
 
-### 🚧 Phase 1.5: Getting started in 5 minutes
+### Phase 1.5: Getting started in 5 minutes
 - [x] Quickstart guide
-- [ ] Sample ASP.NET Core API (balance, fee estimate, payouts)
+- [x] Sample ASP.NET Core API (balance, fee estimate, payouts)
 
-### Phase 2: Payments and reliability
+### 🚧  Phase 2: Payments and reliability
 - [ ] Incoming payment detection
 - [ ] Idempotency (no duplicate payments)
 - [ ] `CancellationToken` support on all async methods
 - [ ] `TransferRejectedException` for blocklisted addresses
 - [ ] Signer support for HSM / cloud KMS
+- [ ] - [ ] Fee estimate checks balance first (`InsufficientBalanceException`)
 
 ### Phase 3: ASP.NET Core integration
 - [ ] Separate `ArcUsdc.AspNetCore` package

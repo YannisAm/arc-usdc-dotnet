@@ -3,3 +3,21 @@
 
 ### Wallet: address, network, balance
 GET {{baseUrl}}/api/wallet
+
+### Max sendable amount
+GET {{baseUrl}}/api/wallet/max-sendable?to=0x3C3380cdFb94dFEEaA41cAD9F58254AE380d752D
+
+### Payout estimate
+GET {{baseUrl}}/api/payouts/estimate?to=0x3C3380cdFb94dFEEaA41cAD9F58254AE380d752D&amount=1.5
+
+### Invalid address (expected: error)
+GET {{baseUrl}}/api/payouts/estimate?to=hello&amount=1.5
+
+### Send a payout
+POST {{baseUrl}}/api/payouts
+Content-Type: application/json
+
+{
+  "to": "0x3C3380cdFb94dFEEaA41cAD9F58254AE380d752D",
+  "amount": 1000
+}
