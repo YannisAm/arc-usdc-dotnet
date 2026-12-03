@@ -19,5 +19,14 @@ Content-Type: application/json
 
 {
   "to": "0x3C3380cdFb94dFEEaA41cAD9F58254AE380d752D",
+  "amount": 0.01
+}
+
+### Payout with insufficient balance (expected: 422)
+POST {{baseUrl}}/api/payouts
+Content-Type: application/json
+
+{
+  "to": "0x3C3380cdFb94dFEEaA41cAD9F58254AE380d752D",
   "amount": 1000
 }

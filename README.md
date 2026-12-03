@@ -204,11 +204,11 @@ plain `wallet.key` file **for demo purposes only**.
 - [x] Network configuration (testnet, experimental mainnet, custom RPC, strict checksum)
 - [x] Unit tests and CI
 
-### Phase 1.5: Getting started in 5 minutes
+### ✅ Phase 1.5: Getting started in 5 minutes
 - [x] Quickstart guide
 - [x] Sample ASP.NET Core API (balance, fee estimate, payouts)
 
-### 🚧  Phase 2: Payments and reliability
+### 🚧 Phase 2: Payments and reliability
 - [ ] Incoming payment detection
 - [ ] Idempotency (no duplicate payments)
 - [ ] `CancellationToken` support on all async methods
