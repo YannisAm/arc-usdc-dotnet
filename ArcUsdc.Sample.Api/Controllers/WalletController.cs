@@ -15,4 +15,13 @@ public sealed class WalletController(ArcUsdcClient client) : ControllerBase
 
         return Ok(new WalletResponse(client.Address, client.Network.Name, balance));
     }
+    
+    [HttpGet("max-sendable")]
+    [ProducesResponseType<MaxSendableResponse>(StatusCodes.Status200OK)]
+    public async Task<ActionResult<MaxSendableResponse>> GetMaxSendable([FromQuery] string to)
+    {
+        var maxAmount = await client.GetMaxSendableAmountAsync(to);
+
+        return Ok(new MaxSendableResponse(to, maxAmount));
+    }
 }
